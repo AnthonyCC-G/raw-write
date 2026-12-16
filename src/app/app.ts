@@ -2,10 +2,11 @@ import {
   Component, Injector, afterNextRender, inject, signal, viewChildren,
 } from '@angular/core';
 import { Debordement, Page } from './components/page/page';
+import { Menu } from './components/menu/menu';
 
 @Component({
   selector: 'app-root',
-  imports: [Page],
+  imports: [Page, Menu],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
@@ -36,4 +37,10 @@ export class App {
       );
     }
   }
+
+  exporterPdf() {
+    console.log('Export PDF : à venir');
+  }
+
+
 }

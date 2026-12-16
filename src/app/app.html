@@ -1,3 +1,5 @@
+<app-menu (exporter)="exporterPdf()" />
+
 @for (texte of pages(); track $index) {
   <app-page
     [texte]="texte"
