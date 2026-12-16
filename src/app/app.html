@@ -1,1 +1,7 @@
-<app-page />
+@for (texte of pages(); track $index) {
+  <app-page
+    [texte]="texte"
+    (texteChange)="majTexte($index, $event)"
+    (debordement)="gererDebordement($index, $event)"
+  />
+}

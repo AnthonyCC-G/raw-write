@@ -1,3 +1,9 @@
 <div class="feuille">
-  <textarea class="texte" placeholder="Écris ici..."></textarea>
+  <textarea
+    #zone
+    class="texte"
+    placeholder="Écris ici..."
+    [value]="texte()"
+    (input)="surSaisie($any($event.target).value)"
+  ></textarea>
 </div>
