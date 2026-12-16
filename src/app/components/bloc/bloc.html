@@ -2,7 +2,11 @@
   #zone
   rows="1"
   [class]="bloc().type"
+  [class.actif]="actif()"
+  [style.color]="bloc().couleur"
   [value]="bloc().texte"
   (input)="surSaisie($event)"
   (keydown)="surTouche($event)"
+  (focus)="active.emit()"
+  [attr.maxlength]="maxCaracteres()"
 ></textarea>

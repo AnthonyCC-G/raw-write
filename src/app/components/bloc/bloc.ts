@@ -1,7 +1,7 @@
 import {
-  Component, ElementRef, afterRenderEffect, input, output, viewChild,
+  Component, ElementRef, afterRenderEffect, computed, input, output, viewChild,
 } from '@angular/core';
-import { Bloc } from '../../models/bloc';
+import { Bloc, TYPES_BLOC } from '../../models/bloc';
 
 @Component({
   selector: 'app-bloc',
@@ -10,14 +10,17 @@ import { Bloc } from '../../models/bloc';
 })
 export class BlocVue {
   bloc = input.required<Bloc>();
+  actif = input(false);
   texteChange = output<string>();
   decouper = output<number>();
   fusionner = output<void>();
+  active = output<void>();
   zone = viewChild.required<ElementRef<HTMLTextAreaElement>>('zone');
 
   constructor() {
     afterRenderEffect(() => {
-      this.bloc().texte; // lu pour que l'effet se relance quand le texte change
+      this.bloc().texte;
+      this.bloc().type; // relance aussi le calcul quand le type (donc la taille) change
       const el = this.zone().nativeElement;
       el.style.height = 'auto';
       el.style.height = el.scrollHeight + 'px';
@@ -47,4 +50,6 @@ export class BlocVue {
     el.focus();
     el.setSelectionRange(position, position);
   }
+
+  maxCaracteres = computed(() => TYPES_BLOC[this.bloc().type].max);
 }

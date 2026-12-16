@@ -10,6 +10,13 @@ textarea {
   background: transparent;
   font-family: inherit;
   line-height: 1.5;
+  box-sizing: border-box;
+  border-left: 3px solid transparent;
+  padding-left: 8px;
+}
+
+.actif {
+  border-left-color: #4a90d9;
 }
 
 .texte {

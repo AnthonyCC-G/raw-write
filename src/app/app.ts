@@ -1,12 +1,12 @@
 import { Panneau } from './components/panneau/panneau';
 import {
-  Component, Injector, afterNextRender, inject, signal, viewChildren,
+  Component, Injector, afterNextRender, computed, inject, signal, viewChildren,
 } from '@angular/core';
 import { Debordement, Page } from './components/page/page';
 import { Menu } from './components/menu/menu';
 import { ExportPdf } from './services/export-pdf';
-import { Reglages, REGLAGES_PAR_DEFAUT } from './models/reglages';
-import { Bloc, creerBloc } from './models/bloc';
+import { Reglages, REGLAGES_PAR_DEFAUT, STYLES } from './models/reglages';
+import { Bloc, creerBloc, TypeBloc, TYPES_BLOC } from './models/bloc';
 import { BlocVue } from './components/bloc/bloc';
 
 @Component({
@@ -21,6 +21,7 @@ export class App {
   pagesRef = viewChildren(Page);
   pages = signal<string[]>(['']);
   reglages = signal<Reglages>(REGLAGES_PAR_DEFAUT);
+  police = computed(() => STYLES[this.reglages().style].css);
   blocs = signal<Bloc[]>([
   creerBloc('titre-page', 'Chapitre 1'),
   creerBloc('titre', 'Un premier titre'),
@@ -28,6 +29,9 @@ export class App {
   creerBloc('texte', 'Un deuxième paragraphe, pour voir comment les blocs s\'empilent.'),
   ]);
   blocsRef = viewChildren(BlocVue);
+  blocActifId = signal<string | null>(null);
+  blocActif = computed(() => this.blocs().find(b => b.id === this.blocActifId()));
+
 
   majTexte(index: number, texte: string) {
     this.pages.update(liste => liste.map((t, i) => (i === index ? texte : t)));
@@ -72,7 +76,7 @@ export class App {
   this.blocs.update(liste => [
     ...liste.slice(0, index),
       { ...bloc, texte: avant },
-      creerBloc('texte', apres),
+      creerBloc('texte', apres, bloc.couleur),
       ...liste.slice(index + 1),
     ]);
 
@@ -88,6 +92,8 @@ export class App {
     const precedent = this.blocs()[index - 1];
     const courant = this.blocs()[index];
     const position = precedent.texte.length;
+    const max = TYPES_BLOC[precedent.type].max;
+      if (max !== null && precedent.texte.length + courant.texte.length > max) return;
 
     this.blocs.update(liste => [
       ...liste.slice(0, index - 1),
@@ -100,4 +106,26 @@ export class App {
       { injector: this.injector },
     );
   }
+
+  activerBloc(id: string) {
+    this.blocActifId.set(id);
+  }
+
+  private modifierBlocActif(partie: Partial<Bloc>) {
+  const id = this.blocActifId();
+  if (!id) return;
+  this.blocs.update(liste =>
+    liste.map(b => (b.id === id ? { ...b, ...partie } : b)),
+  );
+  }
+
+  changerType(type: TypeBloc) {
+    this.modifierBlocActif({ type });
+  }
+
+  changerCouleur(couleur: string) {
+    this.modifierBlocActif({ couleur });
+  }
+
+
 }
