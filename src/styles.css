@@ -1,4 +1,4 @@
-/* Thème sombre par défaut (le thème clair est branché à l'étape 3) */
+/* Thème sombre par défaut (le thème clair se règle avec data-theme) */
 :root {
   /* Couleurs du décor */
   --fond: #2a2e35;
@@ -13,10 +13,14 @@
   --relief: 6px 6px 12px var(--ombre-sombre), -6px -6px 12px var(--ombre-claire);
   --creux:
     inset 4px 4px 8px var(--ombre-sombre), inset -4px -4px 8px var(--ombre-claire);
+  --relief-petit: 3px 3px 6px var(--ombre-sombre), -3px -3px 6px var(--ombre-claire);
+  --creux-petit:
+    inset 2px 2px 5px var(--ombre-sombre), inset -2px -2px 5px var(--ombre-claire);
 
-  /* Formes */
+  /* Formes et police */
   --rayon: 12px;
   --rayon-petit: 8px;
+  --police-interface: 'Segoe UI', system-ui, Helvetica, Arial, sans-serif;
 
   /* Feuille (reste blanche dans les deux thèmes, comme le PDF) */
   --ombre-feuille: 0 4px 18px rgba(0, 0, 0, 0.5);
