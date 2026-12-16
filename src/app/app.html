@@ -17,15 +17,19 @@
 }
 -->
 
-<div class="colonne-blocs" [style.font-family]="police()">
-  @for (bloc of blocs(); track bloc.id) {
-    <app-bloc
-      [bloc]="bloc"
-      [actif]="bloc.id === blocActifId()"
-      (texteChange)="majBloc(bloc.id, $event)"
-      (decouper)="decouperBloc(bloc.id, $event)"
-      (fusionner)="fusionnerBloc(bloc.id)"
-      (active)="activerBloc(bloc.id)"
-    />
+<div class="feuilles" [style.font-family]="police()">
+  @for (page of pagesBlocs(); track $index) {
+    <section class="feuille">
+      @for (bloc of page; track bloc.id) {
+        <app-bloc
+          [bloc]="bloc"
+          [actif]="bloc.id === blocActifId()"
+          (texteChange)="majBloc(bloc.id, $event)"
+          (decouper)="decouperBloc(bloc.id, $event)"
+          (fusionner)="fusionnerBloc(bloc.id)"
+          (active)="activerBloc(bloc.id)"
+        />
+      }
+    </section>
   }
 </div>

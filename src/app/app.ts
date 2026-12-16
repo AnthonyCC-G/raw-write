@@ -8,6 +8,7 @@ import { ExportPdf } from './services/export-pdf';
 import { Reglages, REGLAGES_PAR_DEFAUT, STYLES } from './models/reglages';
 import { Bloc, creerBloc, TypeBloc, TYPES_BLOC } from './models/bloc';
 import { BlocVue } from './components/bloc/bloc';
+import { repartirEnPages } from './models/pagination';
 
 @Component({
   selector: 'app-root',
@@ -31,6 +32,7 @@ export class App {
   blocsRef = viewChildren(BlocVue);
   blocActifId = signal<string | null>(null);
   blocActif = computed(() => this.blocs().find(b => b.id === this.blocActifId()));
+  pagesBlocs = computed(() => repartirEnPages(this.blocs()));
 
 
   majTexte(index: number, texte: string) {
@@ -60,9 +62,24 @@ export class App {
     this.exportPdf.exporter(this.pages(), this.reglages());
   }
 
+    private pageDuBloc(id: string): number {
+    return this.pagesBlocs().findIndex(page => page.some(b => b.id === id));
+  }
+
   majBloc(id: string, texte: string) {
-  this.blocs.update(liste =>
-    liste.map(b => (b.id === id ? { ...b, texte } : b)));
+    const vue = this.blocsRef().find(v => v.bloc().id === id);
+    const position = vue?.position() ?? 0;
+    const pageAvant = this.pageDuBloc(id);
+
+    this.blocs.update(liste =>
+      liste.map(b => (b.id === id ? { ...b, texte } : b)));
+
+    if (this.pageDuBloc(id) !== pageAvant) {
+      afterNextRender(
+        () => this.blocsRef().find(v => v.bloc().id === id)?.focus(position),
+        { injector: this.injector },
+      );
+    }
   }
 
   decouperBloc(id: string, position: number) {

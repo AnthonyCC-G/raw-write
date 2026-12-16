@@ -17,6 +17,7 @@ export class BlocVue {
   active = output<void>();
   zone = viewChild.required<ElementRef<HTMLTextAreaElement>>('zone');
 
+
   constructor() {
     afterRenderEffect(() => {
       this.bloc().texte;
@@ -49,6 +50,10 @@ export class BlocVue {
     const el = this.zone().nativeElement;
     el.focus();
     el.setSelectionRange(position, position);
+  }
+
+  position(): number {
+    return this.zone().nativeElement.selectionStart;
   }
 
   maxCaracteres = computed(() => TYPES_BLOC[this.bloc().type].max);
