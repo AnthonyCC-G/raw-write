@@ -20,6 +20,8 @@ describe('lignesDuBloc', () => {
 
 describe('repartirEnPages', () => {
   const texte = (lignes: number) => creerBloc('texte', 'a'.repeat(lignes * 80));
+  const titre = () => creerBloc('titre', 'Un titre');
+  const titrePage = () => creerBloc('titre-page', 'Chapitre 1');
   const tailles = (pages: unknown[][]) => pages.map(p => p.length);
 
   it('renvoie une page vide quand il n\'y a aucun bloc', () => {
@@ -45,5 +47,34 @@ describe('repartirEnPages', () => {
   it('conserve l\'ordre des blocs', () => {
     const blocs = [texte(20), texte(20), texte(20)];
     expect(repartirEnPages(blocs).flat()).toEqual(blocs);
+  });
+
+  it('emmène un titre sur la page suivante avec le texte qui le suit', () => {
+    // Reste 4 lignes : le titre (3) tiendrait seul, mais pas avec son texte (5)
+    const pages = repartirEnPages([texte(LIGNES_PAR_PAGE - 4), titre(), texte(5)]);
+    expect(tailles(pages)).toEqual([1, 2]);
+  });
+
+  it('garde ensemble plusieurs titres de suite et le texte qui suit', () => {
+    // Reste 9 lignes : les deux titres (5 + 3) tiendraient, mais pas avec le texte (3)
+    const pages = repartirEnPages([
+      texte(LIGNES_PAR_PAGE - 9),
+      titrePage(),
+      titre(),
+      texte(3),
+    ]);
+    expect(tailles(pages)).toEqual([1, 3]);
+  });
+
+  it('place les blocs un par un quand le groupe dépasse une page', () => {
+    const blocs = [titre(), texte(LIGNES_PAR_PAGE)];
+    const pages = repartirEnPages(blocs);
+    expect(tailles(pages)).toEqual([1, 1]);
+    expect(pages.flat()).toEqual(blocs);
+  });
+
+  it('laisse un titre en fin de document sur la dernière page', () => {
+    const pages = repartirEnPages([texte(2), titre()]);
+    expect(tailles(pages)).toEqual([2]);
   });
 });
