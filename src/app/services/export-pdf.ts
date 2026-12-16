@@ -1,30 +1,44 @@
 import { Injectable } from '@angular/core';
 import { jsPDF } from 'jspdf';
-import { Reglages, STYLES, TAILLES } from '../models/reglages';
+import { Style, STYLES } from '../models/reglages';
+import { Bloc } from '../models/bloc';
+import { INTERLIGNE, TYPOGRAPHIE } from '../models/typographie';
 
 @Injectable({ providedIn: 'root' })
 export class ExportPdf {
-  exporter(pages: string[], reglages: Reglages) {
-    // On ignore les pages vides à la fin
-    const liste = [...pages];
-    while (liste.length > 1 && !liste[liste.length - 1].trim()) {
-      liste.pop();
-    }
-
+   construire(pages: Bloc[][], style: Style): jsPDF {
     const doc = new jsPDF({ unit: 'mm', format: 'a4' });
     const marge = 20;
+
     const largeur = 210 - 2 * marge;
+    const police = STYLES[style].pdf;
 
-    doc.setFont(STYLES[reglages.style].pdf, 'normal');
-    doc.setFontSize(TAILLES[reglages.taille].pt);
-    doc.setTextColor(reglages.couleur);
-
-    liste.forEach((texte, i) => {
+    pages.forEach((blocs, i) => {
       if (i > 0) doc.addPage();
-      const lignes = doc.splitTextToSize(texte, largeur);
-      doc.text(lignes, marge, marge, { baseline: 'top', lineHeightFactor: 1.5 });
+      let y = marge;
+
+      for (const bloc of blocs) {
+        const t = TYPOGRAPHIE[bloc.type];
+        const taille = t.pt * 25.4 / 72;
+        const hauteurLigne = taille * INTERLIGNE;
+
+        y += t.margeHauteEm * taille;
+
+        doc.setFont(police, t.gras ? 'bold' : 'normal');
+        doc.setFontSize(t.pt);
+        doc.setTextColor(bloc.couleur);
+
+        const lignes = doc.splitTextToSize(bloc.texte, largeur);
+        doc.text(lignes, marge, y, { baseline: 'top', lineHeightFactor: INTERLIGNE });
+        y += Math.max(1, lignes.length) * hauteurLigne;
+      }
     });
 
-    doc.save('raw-write.pdf');
+    return doc;
   }
+
+  exporter(pages: Bloc[][], style: Style) {
+    this.construire(pages, style).save('raw-write.pdf');
+  }
+
 }

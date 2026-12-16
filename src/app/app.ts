@@ -18,7 +18,6 @@ import { repartirEnPages } from './models/pagination';
 export class App {
   private injector = inject(Injector);
   private exportPdf = inject(ExportPdf);
-  pages = signal<string[]>(['']);
   reglages = signal<Reglages>(REGLAGES_PAR_DEFAUT);
   police = computed(() => STYLES[this.reglages().style].css);
   blocs = signal<Bloc[]>([
@@ -34,7 +33,7 @@ export class App {
 
 
   exporterPdf() {
-    this.exportPdf.exporter(this.pages(), this.reglages());
+    this.exportPdf.exporter(this.pagesBlocs(), this.reglages().style);
   }
 
     private pageDuBloc(id: string): number {
