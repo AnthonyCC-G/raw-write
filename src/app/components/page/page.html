@@ -3,6 +3,9 @@
     #zone
     class="texte"
     placeholder="Écris ici..."
+    [style.font-family]="police()"
+    [style.font-size.pt]="taillePt()"
+    [style.color]="reglages().couleur"
     [value]="texte()"
     (input)="surSaisie($any($event.target).value)"
   ></textarea>

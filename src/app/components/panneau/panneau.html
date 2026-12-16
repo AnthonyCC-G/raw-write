@@ -1,0 +1,40 @@
+<aside class="carte">
+  <section>
+    <h2>Style de feuille</h2>
+    @for (s of styles; track s.cle) {
+      <label>
+        <input
+          type="radio"
+          name="style"
+          [checked]="reglages().style === s.cle"
+          (change)="modifier({ style: s.cle })"
+        />
+        {{ s.nom }}
+      </label>
+    }
+  </section>
+
+  <section>
+    <h2>Taille du texte</h2>
+    @for (t of tailles; track t.cle) {
+      <label>
+        <input
+          type="radio"
+          name="taille"
+          [checked]="reglages().taille === t.cle"
+          (change)="modifier({ taille: t.cle })"
+        />
+        {{ t.nom }}
+      </label>
+    }
+  </section>
+
+  <section>
+    <h2>Couleur du texte</h2>
+    <input
+      type="color"
+      [value]="reglages().couleur"
+      (input)="modifier({ couleur: $any($event.target).value })"
+    />
+  </section>
+</aside>

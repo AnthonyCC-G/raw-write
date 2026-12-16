@@ -1,6 +1,7 @@
 import {
-  Component, ElementRef, afterRenderEffect, model, output, viewChild,
+  Component, ElementRef, afterRenderEffect, computed, input, model, output, viewChild,
 } from '@angular/core';
+import { Reglages, STYLES, TAILLES } from '../../models/reglages';
 
 export interface Debordement {
   reste: string;
@@ -17,11 +18,15 @@ export class Page {
   texte = model('');
   debordement = output<Debordement>();
   zone = viewChild.required<ElementRef<HTMLTextAreaElement>>('zone');
+  reglages = input.required<Reglages>();
+  police = computed(() => STYLES[this.reglages().style].css);
+  taillePt = computed(() => TAILLES[this.reglages().taille].pt);
 
   constructor() {
     // S'exécute après l'affichage, à chaque changement du texte
     afterRenderEffect(() => {
       this.texte();
+      this.reglages();
       this.verifier();
     });
   }

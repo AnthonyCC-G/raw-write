@@ -1,0 +1,30 @@
+.carte {
+  position: fixed;
+  top: 64px;
+  left: 12px;
+  width: 200px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: white;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 14px;
+}
+
+section + section {
+  margin-top: 16px;
+}
+
+h2 {
+  margin: 0 0 8px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #666;
+}
+
+label {
+  display: block;
+  padding: 3px 0;
+  cursor: pointer;
+}

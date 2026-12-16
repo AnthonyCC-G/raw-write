@@ -1,8 +1,10 @@
 <app-menu (exporter)="exporterPdf()" />
+<app-panneau [(reglages)]="reglages" />
 
 @for (texte of pages(); track $index) {
   <app-page
     [texte]="texte"
+    [reglages]="reglages()"
     (texteChange)="majTexte($index, $event)"
     (debordement)="gererDebordement($index, $event)"
   />
