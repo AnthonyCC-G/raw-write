@@ -57,4 +57,9 @@ export class BlocVue {
   }
 
   maxCaracteres = computed(() => TYPES_BLOC[this.bloc().type].max);
+
+  limiteAtteinte = computed(() => {
+    const max = this.maxCaracteres();
+    return max !== null && this.bloc().texte.length >= max;
+  });
 }

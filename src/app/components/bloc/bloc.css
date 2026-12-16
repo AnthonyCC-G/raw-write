@@ -34,3 +34,23 @@ textarea {
   font-weight: bold;
   margin-top: 2.5em;
 }
+
+:host {
+  display: block;
+  position: relative;
+}
+
+.limite {
+  background: rgba(255, 0, 0, 0.05);
+}
+
+.alerte {
+  position: absolute;
+  top: 0;
+  right: 0;
+  transform: translateY(-100%);
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 11px;
+  color: #c0392b;
+  pointer-events: none;
+}

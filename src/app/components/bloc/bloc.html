@@ -1,8 +1,12 @@
+@if (limiteAtteinte()) {
+  <span class="alerte">Limite atteinte : {{ maxCaracteres() }} caractères</span>
+}
 <textarea
   #zone
   rows="1"
   [class]="bloc().type"
   [class.actif]="actif()"
+  [class.limite]="limiteAtteinte()"
   [style.color]="bloc().couleur"
   [value]="bloc().texte"
   (input)="surSaisie($event)"
