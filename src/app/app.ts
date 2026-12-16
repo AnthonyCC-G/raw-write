@@ -7,13 +7,30 @@ import {
   inject,
   signal,
   viewChildren,
+  effect,
 } from '@angular/core';
-import { BarreOutils } from './components/barre-outils/barre-outils';
 import { ExportPdf } from './services/export-pdf';
 import { Reglages, REGLAGES_PAR_DEFAUT, STYLES } from './models/reglages';
 import { Bloc, creerBloc, TypeBloc, TYPES_BLOC } from './models/bloc';
 import { BlocVue } from './components/bloc/bloc';
 import { repartirEnPages } from './models/pagination';
+import { DOCUMENT } from '@angular/common';
+import { BarreOutils } from './components/barre-outils/barre-outils';
+import { Theme } from './models/theme';
+
+const CLE_THEME = 'rawwrite-theme';
+
+function themeInitial(): Theme {
+  try {
+    const memorise = localStorage.getItem(CLE_THEME);
+    if (memorise === 'dark' || memorise === 'light') return memorise;
+  } catch {
+    // stockage indisponible : on retombe sur le réglage du système
+  }
+  return window.matchMedia?.('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+}
+
+
 
 @Component({
   selector: 'app-root',
@@ -24,6 +41,25 @@ import { repartirEnPages } from './models/pagination';
 export class App {
   private injector = inject(Injector);
   private exportPdf = inject(ExportPdf);
+    private document = inject(DOCUMENT);
+  theme = signal<Theme>(themeInitial());
+
+  constructor() {
+    effect(() => {
+      this.document.documentElement.dataset['theme'] = this.theme();
+    });
+  }
+
+  basculerTheme() {
+    const suivant: Theme = this.theme() === 'dark' ? 'light' : 'dark';
+    this.theme.set(suivant);
+    try {
+      localStorage.setItem(CLE_THEME, suivant);
+    } catch {
+      // le choix ne sera simplement pas retenu
+    }
+  }
+  
   reglages = signal<Reglages>(REGLAGES_PAR_DEFAUT);
   police = computed(() => STYLES[this.reglages().style].css);
   blocs = signal<Bloc[]>([

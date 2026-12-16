@@ -3,5 +3,14 @@
 
   <div class="actions">
     <button type="button" class="bouton" (click)="exporter.emit()">Exporter en PDF</button>
+
+    <button
+      type="button"
+      class="bouton bouton-theme"
+      (click)="basculerTheme.emit()"
+      [attr.aria-label]="theme() === 'dark' ? 'Passer au thème clair' : 'Passer au thème sombre'"
+    >
+      <span aria-hidden="true">{{ theme() === 'dark' ? '☀' : '☾' }}</span>
+    </button>
   </div>
 </header>

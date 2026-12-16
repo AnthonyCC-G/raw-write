@@ -17,4 +17,14 @@ describe('BarreOutils', () => {
 
     expect(emissions).toBe(1);
   });
+
+    it("émet basculerTheme au clic sur le bouton de thème", () => {
+    const fixture = TestBed.createComponent(BarreOutils);
+    let emissions = 0;
+    fixture.componentInstance.basculerTheme.subscribe(() => emissions++);
+
+    (fixture.nativeElement as HTMLElement).querySelector<HTMLButtonElement>('.bouton-theme')!.click();
+
+    expect(emissions).toBe(1);
+  });
 });

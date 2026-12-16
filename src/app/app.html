@@ -1,4 +1,8 @@
-<app-barre-outils (exporter)="exporterPdf()" />
+<app-barre-outils
+  [theme]="theme()"
+  (exporter)="exporterPdf()"
+  (basculerTheme)="basculerTheme()"
+/>
 <app-panneau
   [(reglages)]="reglages"
   [blocActif]="blocActif()"

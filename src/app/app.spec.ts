@@ -7,6 +7,21 @@ describe('App', () => {
       imports: [App],
     }).compileComponents();
   });
+  afterEach(() => {
+    localStorage.removeItem('rawwrite-theme');
+    delete document.documentElement.dataset['theme'];
+  });
+
+  it('bascule le thème et l’applique sur la racine', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const avant = document.documentElement.dataset['theme'];
+
+    fixture.componentInstance.basculerTheme();
+    await fixture.whenStable();
+
+    expect(document.documentElement.dataset['theme']).not.toBe(avant);
+  });
 
   it('should create the app', () => {
     const fixture = TestBed.createComponent(App);

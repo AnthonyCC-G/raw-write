@@ -1,4 +1,5 @@
-import { Component, output } from '@angular/core';
+import { Component, input, output } from '@angular/core';
+import { Theme } from '../../models/theme';
 
 @Component({
   selector: 'app-barre-outils',
@@ -7,5 +8,7 @@ import { Component, output } from '@angular/core';
   styleUrl: './barre-outils.css',
 })
 export class BarreOutils {
+  theme = input<Theme>('dark');
   exporter = output<void>();
+  basculerTheme = output<void>();
 }
