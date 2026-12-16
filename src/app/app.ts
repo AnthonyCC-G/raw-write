@@ -26,7 +26,8 @@ export class App {
   creerBloc('titre', 'Un premier titre'),
   creerBloc('texte', 'Ceci est un paragraphe de texte pour tester l\'affichage.'),
   creerBloc('texte', 'Un deuxième paragraphe, pour voir comment les blocs s\'empilent.'),
-]);
+  ]);
+  blocsRef = viewChildren(BlocVue);
 
   majTexte(index: number, texte: string) {
     this.pages.update(liste => liste.map((t, i) => (i === index ? texte : t)));
@@ -53,5 +54,50 @@ export class App {
 
   exporterPdf() {
     this.exportPdf.exporter(this.pages(), this.reglages());
+  }
+
+  majBloc(id: string, texte: string) {
+  this.blocs.update(liste =>
+    liste.map(b => (b.id === id ? { ...b, texte } : b)));
+  }
+
+  decouperBloc(id: string, position: number) {
+    const index = this.blocs().findIndex(b => b.id === id);
+      if (index === -1) return;
+
+    const bloc = this.blocs()[index];
+    const avant = bloc.texte.slice(0, position);
+    const apres = bloc.texte.slice(position);
+
+  this.blocs.update(liste => [
+    ...liste.slice(0, index),
+      { ...bloc, texte: avant },
+      creerBloc('texte', apres),
+      ...liste.slice(index + 1),
+    ]);
+
+  afterNextRender(
+    () => this.blocsRef()[index + 1]?.focus(0),
+      { injector: this.injector });
+  }
+
+    fusionnerBloc(id: string) {
+    const index = this.blocs().findIndex(b => b.id === id);
+    if (index <= 0) return; // introuvable, ou premier bloc : rien à fusionner
+
+    const precedent = this.blocs()[index - 1];
+    const courant = this.blocs()[index];
+    const position = precedent.texte.length;
+
+    this.blocs.update(liste => [
+      ...liste.slice(0, index - 1),
+      { ...precedent, texte: precedent.texte + courant.texte },
+      ...liste.slice(index + 1),
+    ]);
+
+    afterNextRender(
+      () => this.blocsRef()[index - 1]?.focus(position),
+      { injector: this.injector },
+    );
   }
 }

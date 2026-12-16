@@ -1,1 +1,8 @@
-<p [class]="bloc().type">{{ bloc().texte }}</p>
+<textarea
+  #zone
+  rows="1"
+  [class]="bloc().type"
+  [value]="bloc().texte"
+  (input)="surSaisie($event)"
+  (keydown)="surTouche($event)"
+></textarea>

@@ -1,6 +1,7 @@
 <app-menu (exporter)="exporterPdf()" />
 <app-panneau [(reglages)]="reglages" />
 
+<!--
 @for (texte of pages(); track $index) {
   <app-page
     [texte]="texte"
@@ -9,9 +10,15 @@
     (debordement)="gererDebordement($index, $event)"
   />
 }
+-->
 
 <div class="colonne-blocs">
   @for (bloc of blocs(); track bloc.id) {
-    <app-bloc [bloc]="bloc" />
+    <app-bloc
+      [bloc]="bloc"
+      (texteChange)="majBloc(bloc.id, $event)"
+      (decouper)="decouperBloc(bloc.id, $event)"
+      (fusionner)="fusionnerBloc(bloc.id)"
+    />
   }
 </div>
