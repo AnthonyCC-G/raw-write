@@ -1,15 +1,15 @@
 import { Injectable } from '@angular/core';
-import { jsPDF } from 'jspdf';
+import type { jsPDF } from 'jspdf';
 import { Style, STYLES } from '../models/reglages';
 import { Bloc } from '../models/bloc';
 import { INTERLIGNE, TYPOGRAPHIE } from '../models/typographie';
 
 @Injectable({ providedIn: 'root' })
 export class ExportPdf {
-  construire(pages: Bloc[][], style: Style): jsPDF {
-    const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+  async construire(pages: Bloc[][], style: Style): Promise<jsPDF> {
+    const { jsPDF: JsPdf } = await import('jspdf');
+    const doc = new JsPdf({ unit: 'mm', format: 'a4' });
     const marge = 20;
-
     const largeur = 210 - 2 * marge;
     const police = STYLES[style].pdf;
 
@@ -37,7 +37,8 @@ export class ExportPdf {
     return doc;
   }
 
-  exporter(pages: Bloc[][], style: Style) {
-    this.construire(pages, style).save('raw-write.pdf');
+  async exporter(pages: Bloc[][], style: Style) {
+    const doc = await this.construire(pages, style);
+    doc.save('raw-write.pdf');
   }
 }
