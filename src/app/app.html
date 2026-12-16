@@ -6,17 +6,6 @@
   (couleurChange)="changerCouleur($event)"
 />
 
-<!--
-@for (texte of pages(); track $index) {
-  <app-page
-    [texte]="texte"
-    [reglages]="reglages()"
-    (texteChange)="majTexte($index, $event)"
-    (debordement)="gererDebordement($index, $event)"
-  />
-}
--->
-
 <div class="feuilles" [style.font-family]="police()">
   @for (page of pagesBlocs(); track $index) {
     <section class="feuille">

@@ -17,7 +17,7 @@ export function creerBloc(
 }
 
 export const TYPES_BLOC: Record<TypeBloc, { nom: string; max: number | null }> = {
-  'texte': { nom: 'Texte', max: null },
+  'texte': { nom: 'Texte', max: 2800 },
   'titre': { nom: 'Titre', max: 50 },
   'titre-page': { nom: 'Titre de page', max: 36 },
 };

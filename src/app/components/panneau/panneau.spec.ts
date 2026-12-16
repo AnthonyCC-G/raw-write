@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { REGLAGES_PAR_DEFAUT } from '../../models/reglages';
 
 import { Panneau } from './panneau';
 
@@ -13,6 +14,7 @@ describe('Panneau', () => {
 
     fixture = TestBed.createComponent(Panneau);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('reglages', REGLAGES_PAR_DEFAUT);
     await fixture.whenStable();
   });
 

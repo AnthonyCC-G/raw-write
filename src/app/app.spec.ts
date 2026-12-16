@@ -14,10 +14,11 @@ describe('App', () => {
     expect(app).toBeTruthy();
   });
 
-  it('should render title', async () => {
+  it('affiche les blocs de départ sur une feuille', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, raw-write');
+    expect(compiled.querySelectorAll('.feuille').length).toBe(1);
+    expect(compiled.querySelectorAll('app-bloc').length).toBe(4);
   });
 });
