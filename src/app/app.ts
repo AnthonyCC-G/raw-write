@@ -8,7 +8,7 @@ import {
   signal,
   viewChildren,
 } from '@angular/core';
-import { Menu } from './components/menu/menu';
+import { BarreOutils } from './components/barre-outils/barre-outils';
 import { ExportPdf } from './services/export-pdf';
 import { Reglages, REGLAGES_PAR_DEFAUT, STYLES } from './models/reglages';
 import { Bloc, creerBloc, TypeBloc, TYPES_BLOC } from './models/bloc';
@@ -17,7 +17,7 @@ import { repartirEnPages } from './models/pagination';
 
 @Component({
   selector: 'app-root',
-  imports: [Menu, Panneau, BlocVue],
+  imports: [BarreOutils, Panneau, BlocVue],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })

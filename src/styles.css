@@ -37,3 +37,7 @@ body {
   background: var(--fond);
   color: var(--texte-interface);
 }
+
+app-root {
+  display: block;
+}
