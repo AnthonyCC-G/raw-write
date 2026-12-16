@@ -6,11 +6,13 @@ import { INTERLIGNE, TYPOGRAPHIE } from '../models/typographie';
 
 @Injectable({ providedIn: 'root' })
 export class ExportPdf {
-  async construire(pages: Bloc[][], style: Style): Promise<jsPDF> {
+    async construire(pages: Bloc[][], style: Style): Promise<jsPDF> {
     const { jsPDF: JsPdf } = await import('jspdf');
     const doc = new JsPdf({ unit: 'mm', format: 'a4' });
     const marge = 20;
-    const largeur = 210 - 2 * marge;
+    // Décalage du texte à l'écran : bordure 3 px + marge intérieure 8 px, convertis en mm
+    const decalage = (11 * 25.4) / 96;
+    const largeur = 210 - 2 * marge - decalage;
     const police = STYLES[style].pdf;
 
     pages.forEach((blocs, i) => {
@@ -29,7 +31,10 @@ export class ExportPdf {
         doc.setTextColor(bloc.couleur);
 
         const lignes = doc.splitTextToSize(bloc.texte, largeur);
-        doc.text(lignes, marge, y, { baseline: 'top', lineHeightFactor: INTERLIGNE });
+        doc.text(lignes, marge + decalage, y, {
+          baseline: 'top',
+          lineHeightFactor: INTERLIGNE,
+        });
         y += Math.max(1, lignes.length) * hauteurLigne;
       }
     });
