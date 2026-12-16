@@ -6,10 +6,12 @@ import { Debordement, Page } from './components/page/page';
 import { Menu } from './components/menu/menu';
 import { ExportPdf } from './services/export-pdf';
 import { Reglages, REGLAGES_PAR_DEFAUT } from './models/reglages';
+import { Bloc, creerBloc } from './models/bloc';
+import { BlocVue } from './components/bloc/bloc';
 
 @Component({
   selector: 'app-root',
-  imports: [Page, Menu, Panneau],
+  imports: [Page, Menu, Panneau, BlocVue],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
@@ -19,6 +21,12 @@ export class App {
   pagesRef = viewChildren(Page);
   pages = signal<string[]>(['']);
   reglages = signal<Reglages>(REGLAGES_PAR_DEFAUT);
+  blocs = signal<Bloc[]>([
+  creerBloc('titre-page', 'Chapitre 1'),
+  creerBloc('titre', 'Un premier titre'),
+  creerBloc('texte', 'Ceci est un paragraphe de texte pour tester l\'affichage.'),
+  creerBloc('texte', 'Un deuxième paragraphe, pour voir comment les blocs s\'empilent.'),
+]);
 
   majTexte(index: number, texte: string) {
     this.pages.update(liste => liste.map((t, i) => (i === index ? texte : t)));

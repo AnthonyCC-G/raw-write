@@ -9,3 +9,9 @@
     (debordement)="gererDebordement($index, $event)"
   />
 }
+
+<div class="colonne-blocs">
+  @for (bloc of blocs(); track bloc.id) {
+    <app-bloc [bloc]="bloc" />
+  }
+</div>
