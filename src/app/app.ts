@@ -3,6 +3,7 @@ import {
 } from '@angular/core';
 import { Debordement, Page } from './components/page/page';
 import { Menu } from './components/menu/menu';
+import { ExportPdf } from './services/export-pdf';
 
 @Component({
   selector: 'app-root',
@@ -12,6 +13,7 @@ import { Menu } from './components/menu/menu';
 })
 export class App {
   private injector = inject(Injector);
+  private exportPdf = inject(ExportPdf);
   pagesRef = viewChildren(Page);
   pages = signal<string[]>(['']);
 
@@ -39,8 +41,6 @@ export class App {
   }
 
   exporterPdf() {
-    console.log('Export PDF : à venir');
+    this.exportPdf.exporter(this.pages());
   }
-
-
 }
