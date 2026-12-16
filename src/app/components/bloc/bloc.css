@@ -54,3 +54,34 @@ textarea {
   color: #c0392b;
   pointer-events: none;
 }
+
+/*
+  Survol d'un bloc : anneau bleu néon clair + halo.
+  En box-shadow : aucune place prise dans la mise en page.
+  Hiérarchie : limite (rouge) > actif (barre bleue) > survol.
+*/
+textarea {
+  border-radius: 3px;
+  transition: box-shadow 0.15s;
+}
+
+@media (hover: hover) {
+  textarea:hover {
+    box-shadow:
+      0 0 0 1px #5bb8ff,
+      0 0 8px 1px rgba(91, 184, 255, 0.55);
+  }
+
+  /* limite atteinte : l'alerte prime sur le survol */
+  textarea.limite:hover {
+    box-shadow:
+      0 0 0 1px rgba(192, 57, 43, 0.7),
+      0 0 8px 1px rgba(192, 57, 43, 0.35);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  textarea {
+    transition: none;
+  }
+}
