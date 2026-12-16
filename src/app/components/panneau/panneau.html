@@ -22,7 +22,6 @@
           type="radio"
           name="type"
           [checked]="blocActif()?.type === t.cle"
-          [disabled]="!blocActif()"
           [disabled]="!blocActif() || tropLong(t.cle)"
           (change)="typeChange.emit(t.cle)"
         />

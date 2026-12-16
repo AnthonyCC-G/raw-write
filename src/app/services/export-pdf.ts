@@ -6,7 +6,7 @@ import { INTERLIGNE, TYPOGRAPHIE } from '../models/typographie';
 
 @Injectable({ providedIn: 'root' })
 export class ExportPdf {
-   construire(pages: Bloc[][], style: Style): jsPDF {
+  construire(pages: Bloc[][], style: Style): jsPDF {
     const doc = new jsPDF({ unit: 'mm', format: 'a4' });
     const marge = 20;
 
@@ -19,7 +19,7 @@ export class ExportPdf {
 
       for (const bloc of blocs) {
         const t = TYPOGRAPHIE[bloc.type];
-        const taille = t.pt * 25.4 / 72;
+        const taille = (t.pt * 25.4) / 72;
         const hauteurLigne = taille * INTERLIGNE;
 
         y += t.margeHauteEm * taille;
@@ -40,5 +40,4 @@ export class ExportPdf {
   exporter(pages: Bloc[][], style: Style) {
     this.construire(pages, style).save('raw-write.pdf');
   }
-
 }

@@ -28,3 +28,13 @@ label {
   padding: 3px 0;
   cursor: pointer;
 }
+
+label:has(input:disabled) {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+input[type='color']:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
