@@ -16,7 +16,7 @@ describe('ExportPdf', () => {
     expect(service).toBeTruthy();
   });
 
-  it('produit une page de PDF par feuille de l\'appli', async () => {
+  it("produit une page de PDF par feuille de l'appli", async () => {
     const blocs = Array.from({ length: LIGNES_PAR_PAGE + 5 }, () =>
       creerBloc('texte', 'Une ligne.'),
     );

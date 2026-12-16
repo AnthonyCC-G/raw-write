@@ -6,7 +6,7 @@ import { INTERLIGNE, TYPOGRAPHIE } from '../models/typographie';
 
 @Injectable({ providedIn: 'root' })
 export class ExportPdf {
-    async construire(pages: Bloc[][], style: Style): Promise<jsPDF> {
+  async construire(pages: Bloc[][], style: Style): Promise<jsPDF> {
     const { jsPDF: JsPdf } = await import('jspdf');
     const doc = new JsPdf({ unit: 'mm', format: 'a4' });
     const marge = 20;

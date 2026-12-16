@@ -1,5 +1,11 @@
 import {
-  Component, ElementRef, afterRenderEffect, computed, input, output, viewChild,
+  Component,
+  ElementRef,
+  afterRenderEffect,
+  computed,
+  input,
+  output,
+  viewChild,
 } from '@angular/core';
 import { Bloc, TYPES_BLOC } from '../../models/bloc';
 
@@ -16,7 +22,6 @@ export class BlocVue {
   fusionner = output<void>();
   active = output<void>();
   zone = viewChild.required<ElementRef<HTMLTextAreaElement>>('zone');
-
 
   constructor() {
     afterRenderEffect(() => {

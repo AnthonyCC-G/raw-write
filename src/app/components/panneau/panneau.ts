@@ -15,18 +15,16 @@ export class Panneau {
   couleurChange = output<string>();
 
   couleurDefaut = COULEUR_PAR_DEFAUT;
-  styles = (Object.keys(STYLES) as Style[]).map(cle => ({ cle, nom: STYLES[cle].nom }));
-  types = (Object.keys(TYPES_BLOC) as TypeBloc[]).map(cle => ({ cle, nom: TYPES_BLOC[cle].nom }));
+  styles = (Object.keys(STYLES) as Style[]).map((cle) => ({ cle, nom: STYLES[cle].nom }));
+  types = (Object.keys(TYPES_BLOC) as TypeBloc[]).map((cle) => ({ cle, nom: TYPES_BLOC[cle].nom }));
 
   modifier(partie: Partial<Reglages>) {
-    this.reglages.update(actuel => ({ ...actuel, ...partie }));
+    this.reglages.update((actuel) => ({ ...actuel, ...partie }));
   }
 
   tropLong(type: TypeBloc): boolean {
-  const bloc = this.blocActif();
-  const max = TYPES_BLOC[type].max;
-  return !!bloc && max !== null && bloc.texte.length > max;
-}
-
-
+    const bloc = this.blocActif();
+    const max = TYPES_BLOC[type].max;
+    return !!bloc && max !== null && bloc.texte.length > max;
+  }
 }

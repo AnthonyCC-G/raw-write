@@ -11,7 +11,7 @@ export class Menu {
   exporter = output<void>();
 
   basculer() {
-    this.ouvert.update(valeur => !valeur);
+    this.ouvert.update((valeur) => !valeur);
   }
 
   surExport() {

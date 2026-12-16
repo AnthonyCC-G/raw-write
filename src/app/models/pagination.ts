@@ -4,7 +4,7 @@ export const CARACTERES_PAR_LIGNE = 80;
 export const LIGNES_PAR_PAGE = 38;
 
 const LIGNES_FIXES: Record<Exclude<TypeBloc, 'texte'>, number> = {
-  'titre': 3,
+  titre: 3,
   'titre-page': 5,
 };
 
@@ -61,7 +61,7 @@ export function repartirEnPages(blocs: Bloc[]): Bloc[][] {
       placer(paquet);
     } else {
       // Paquet plus grand qu'une page : impossible de le garder ensemble
-      paquet.forEach(bloc => placer([bloc]));
+      paquet.forEach((bloc) => placer([bloc]));
     }
   }
 

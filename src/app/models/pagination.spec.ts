@@ -22,9 +22,9 @@ describe('repartirEnPages', () => {
   const texte = (lignes: number) => creerBloc('texte', 'a'.repeat(lignes * 80));
   const titre = () => creerBloc('titre', 'Un titre');
   const titrePage = () => creerBloc('titre-page', 'Chapitre 1');
-  const tailles = (pages: unknown[][]) => pages.map(p => p.length);
+  const tailles = (pages: unknown[][]) => pages.map((p) => p.length);
 
-  it('renvoie une page vide quand il n\'y a aucun bloc', () => {
+  it("renvoie une page vide quand il n'y a aucun bloc", () => {
     expect(repartirEnPages([])).toEqual([[]]);
   });
 
@@ -39,12 +39,12 @@ describe('repartirEnPages', () => {
     expect(tailles(pages)).toEqual([2, 1]);
   });
 
-  it('place un bloc plus long qu\'une page seul sur sa page', () => {
+  it("place un bloc plus long qu'une page seul sur sa page", () => {
     const pages = repartirEnPages([texte(LIGNES_PAR_PAGE + 12), texte(2)]);
     expect(tailles(pages)).toEqual([1, 1]);
   });
 
-  it('conserve l\'ordre des blocs', () => {
+  it("conserve l'ordre des blocs", () => {
     const blocs = [texte(20), texte(20), texte(20)];
     expect(repartirEnPages(blocs).flat()).toEqual(blocs);
   });
@@ -57,12 +57,7 @@ describe('repartirEnPages', () => {
 
   it('garde ensemble plusieurs titres de suite et le texte qui suit', () => {
     // Reste 9 lignes : les deux titres (5 + 3) tiendraient, mais pas avec le texte (3)
-    const pages = repartirEnPages([
-      texte(LIGNES_PAR_PAGE - 9),
-      titrePage(),
-      titre(),
-      texte(3),
-    ]);
+    const pages = repartirEnPages([texte(LIGNES_PAR_PAGE - 9), titrePage(), titre(), texte(3)]);
     expect(tailles(pages)).toEqual([1, 3]);
   });
 

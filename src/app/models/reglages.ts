@@ -9,7 +9,6 @@ export const STYLES: Record<Style, { nom: string; css: string; pdf: 'times' | 'h
   moderne: { nom: 'Moderne', css: 'Helvetica, Arial, sans-serif', pdf: 'helvetica' },
 };
 
-
 export const REGLAGES_PAR_DEFAUT: Reglages = {
   style: 'classique',
 };
